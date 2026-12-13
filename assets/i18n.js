@@ -2,8 +2,8 @@
 window.UFQ_I18N=(function(){
 const T={
 uz:{
- title:"ufq.si — o‘zbek tili uchun sun’iy intellekt",
- desc:"ufq.si o‘zbekcha matnni kamroq token bilan tushunadigan, arzon va tez sun’iy intellekt modeli hamda AI agent quradi. Yangi lotin alifbosiga ustuvorlik.",
+ title:"O‘zbek tili uchun sun’iy intellekt va AI agent | ufq.si",
+ desc:"ufq.si: o‘zbekcha matnni kamroq token bilan tushunadigan arzon va tez sun’iy intellekt modeli, o‘zbek tili tokenizeri va vazifalarni bajaradigan AI agent.",
  home:"ufq.si bosh sahifa",langLabel:"Til",
  nav1:"Tokenizer",nav2:"Nega ufq",nav3:"Yo‘l xaritasi",navCta:"Erta kirish",
  h1:"O‘zbek tili uchun tejamkor sun’iy intellekt",
@@ -40,6 +40,7 @@ uz:{
  tools:["Hujjatlar","Jadvallar","Telegram","Veb-xizmatlar"],
  trust:"Spam yo‘q. Faqat muhim yangilik bo‘lganda yozamiz.",
  follow:"Bizni kuzating",doneFollow:"Yangiliklar Telegram va Instagram’da:",
+ botCta:"Telegram botimizda /start bosing: ishga tushganda shaxsan xabar beramiz.",botBtn:"Botni ochish",skip:"Asosiy qismga o‘tish",
  faqH:"Ko‘p beriladigan savollar",
  faq:[["ufq.si nima?","ufq.si o‘zbek tili uchun sun’iy intellekt loyihasi: o‘zbekcha matnni kamroq token bilan tushunadigan model va vazifalarni o‘zi bajaradigan AI agent."],
  ["Nega o‘zbekcha matn ko‘p token sarflaydi?","Umumiy tokenizerlar asosan ingliz tili uchun qurilgan. O‘zbek tili agglyutinativ, ya’ni so‘zga ko‘p qo‘shimcha qo‘shiladi, shuning uchun bitta so‘z ko‘plab mayda bo‘laklarga bo‘linadi. Bu narx va tezlikka ta’sir qiladi."],
@@ -47,8 +48,8 @@ uz:{
  presetNames:["Kundalik","Biznes","Davlat xizmati"]
 },
 ru:{
- title:"ufq.si — искусственный интеллект для узбекского языка",
- desc:"ufq.si создаёт недорогую и быструю модель ИИ и AI-агента, которые понимают узбекский текст, расходуя меньше токенов. Приоритет — новый латинский алфавит.",
+ title:"Нейросеть для узбекского языка и AI-агент | ufq.si",
+ desc:"ufq.si — нейросеть и токенизатор для узбекского языка: понимает узбекский текст с меньшим числом токенов, дешевле и быстрее. AI-агент для задач на узбекском.",
  home:"ufq.si, главная",langLabel:"Язык",
  nav1:"Токенизатор",nav2:"Зачем ufq",nav3:"Дорожная карта",navCta:"Ранний доступ",
  h1:"Экономный искусственный интеллект для узбекского языка",
@@ -85,6 +86,7 @@ ru:{
  tools:["Документы","Таблицы","Telegram","Веб-сервисы"],
  trust:"Без спама. Пишем только когда есть важная новость.",
  follow:"Следите за нами",doneFollow:"Новости в Telegram и Instagram:",
+ botCta:"Нажмите /start в нашем Telegram-боте: сообщим лично, когда всё заработает.",botBtn:"Открыть бота",skip:"Перейти к содержимому",
  faqH:"Частые вопросы",
  faq:[["Что такое ufq.si?","ufq.si — проект искусственного интеллекта для узбекского языка: модель, которая понимает узбекский текст с меньшим числом токенов, и AI-агент, который сам выполняет задачи."],
  ["Почему узбекский текст расходует много токенов?","Обычные токенизаторы созданы в основном для английского. Узбекский — агглютинативный язык, к слову присоединяется много аффиксов, и одно слово распадается на множество мелких кусков. Это влияет на цену и скорость."],
@@ -92,8 +94,8 @@ ru:{
  presetNames:["Повседневное","Бизнес","Госуслуги"]
 },
 en:{
- title:"ufq.si — AI built for the Uzbek language",
- desc:"ufq.si is building an affordable, fast AI model and AI agent that understand Uzbek text with fewer tokens, with priority for the new Latin alphabet.",
+ title:"Uzbek Language AI Model, Tokenizer & Agent | ufq.si",
+ desc:"ufq.si builds an Uzbek language AI: a tokenizer and LLM that read Uzbek with fewer tokens, cheaper and faster, plus an AI agent for real tasks in Uzbek.",
  home:"ufq.si home",langLabel:"Language",
  nav1:"Tokenizer",nav2:"Why ufq",nav3:"Roadmap",navCta:"Early access",
  h1:"Cost-efficient AI for the Uzbek language",
@@ -130,6 +132,7 @@ en:{
  tools:["Documents","Spreadsheets","Telegram","Web services"],
  trust:"No spam. We only write when there’s real news.",
  follow:"Follow us",doneFollow:"News on Telegram and Instagram:",
+ botCta:"Press /start in our Telegram bot and we’ll message you personally at launch.",botBtn:"Open the bot",skip:"Skip to content",
  faqH:"Frequently asked questions",
  faq:[["What is ufq.si?","ufq.si is an AI project for the Uzbek language: a model that understands Uzbek text with fewer tokens, and an AI agent that completes tasks on its own."],
  ["Why does Uzbek text use so many tokens?","Generic tokenizers are built mainly for English. Uzbek is agglutinative: words take many suffixes, so a single word breaks into many small pieces. That affects both cost and speed."],

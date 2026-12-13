@@ -126,20 +126,28 @@ run();
 loop();
 
 /* kutish ro'yxati */
-const t0form=Date.now();
+const t0form=Date.now();let sent=false,busy=false;
 $("f").addEventListener("submit",async e=>{
   e.preventDefault();
+  if(sent||busy)return;
   const d=T[lang],ok=$("ok"),sb=$("sb"),em=$("em");
   const msgs={email:d.eEmail,rate:d.eRate};
   if(!em.checkValidity()){ok.textContent=d.eEmail;em.focus();return}
-  sb.disabled=true;ok.textContent=d.sending;
+  busy=true;sb.disabled=true;ok.textContent=d.sending;
   try{
     const r=await fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({email:em.value.trim(),role:$("role").value,lang,website:$("website").value,t:Date.now()-t0form})});
     const j=await r.json().catch(()=>({}));
-    if(r.ok&&j.ok){ok.textContent=d.done+" "+d.doneFollow+" ";[["Telegram","https://t.me/ufqsi"],["Instagram","https://instagram.com/ufqsi"]].forEach(([n,h],i)=>{const a=document.createElement("a");a.href=h;a.rel="noopener";a.textContent=n+" @ufqsi";ok.append(a);if(!i)ok.append(" ")});$("f").reset();}
+    if(r.ok&&j.ok){
+      sent=true;
+      ok.textContent=d.done+" "+d.doneFollow+" ";
+      [["Telegram","https://t.me/ufqsi"],["Instagram","https://instagram.com/ufqsi"]].forEach(([n,h],i)=>{const a=document.createElement("a");a.href=h;a.rel="noopener";a.textContent=n+" @ufqsi";ok.append(a);if(!i)ok.append(" ")});
+      const bc=document.createElement("div");bc.className="botcta";bc.append(d.botCta+" ");
+      const ba=document.createElement("a");ba.href="https://t.me/ufqagent?start=waitlist_"+lang;ba.rel="noopener";ba.textContent=d.botBtn;bc.append(ba);ok.after(bc);
+      $("f").reset();sb.disabled=true;return;
+    }
     else ok.textContent=msgs[j.error]||d.eDef;
   }catch(_){ok.textContent=d.eDef}
-  sb.disabled=false;
+  busy=false;sb.disabled=false;
 });
 }
