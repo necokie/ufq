@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 130" fill="none">
+  <rect width="440" height="130" rx="16" fill="#18181B"/>
+  <g transform="translate(12, 10) scale(0.55)">
+    <g transform="rotate(-14 145 115)">
+      <path d="M 83 112 L 183 112 Q 189 112 189 106 A 56 56 0 0 0 77 106 Q 77 112 83 112 Z" fill="#F59E0B"/>
+      <rect x="39" y="124" width="138" height="16" rx="8" fill="#FFFFFF"/>
+      <rect x="189" y="124" width="62" height="16" rx="8" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <text x="178" y="84" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif" font-size="56" font-weight="700" letter-spacing="-1.5">ufq.si</text>
+</svg>
