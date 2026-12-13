@@ -41,28 +41,49 @@ function count(el,to){
   requestAnimationFrame(step);
 }
 
-/* demo */
+/* demo: GPT-4o/GPT-4 sonlari haqiqiy (tiktoken, /api/tokens); ufq ustuni maqsad (taxmin) */
 const t=$("txt");
-const DEMO="Biz o‘zbek tilidagi kitoblarimizdan foydalanib, sun’iy intellektni o‘rgatyapmiz. Agentlarimiz hujjatlaringizni tez va arzon tahlil qiladi.";
-const presets=[
-  "Ertaga ertalab do‘stlarim bilan bozorga boramiz, keyin uyda birgalikda ovqatlanamiz.",
-  "Kompaniyamizning choraklik hisobotlarini tahlil qilib, xarajatlarni kamaytirish bo‘yicha takliflar tayyorlang.",
-  "Fuqarolarning murojaatlarini o‘z vaqtida ko‘rib chiqish uchun hujjatlaringizni yuklang."
-];
-let demoSrc=DEMO;
-function run(){
-  const{g,u,pieces}=tokenize(t.value);const max=Math.max(g,u,1);
-  count($("ng"),g);count($("nu"),u);
-  $("fg").style.width=(g/max*100)+"%";$("fu").style.width=(u/max*100)+"%";
-  $("save").textContent=g?Math.max(0,Math.round((1-u/g)*100))+"%":"0%";
+let TD={};try{TD=JSON.parse($("tokdata").textContent)||{}}catch(_){}
+const SAMPLES=TD.samples||[];
+let cur=0,real=SAMPLES[0]||null,timer=null,seq=0;
+const pct=(a,m)=>(m?a/m*100:0)+"%";
+function render(){
+  const d=T[lang]||{};
+  const {u,pieces}=tokenize(t.value);
+  const o=real?real.o200k:null,c=real?real.cl100k:null;
+  const max=Math.max(o||0,c||0,u,1);
+  if(o!=null){count($("no"),o);count($("nc"),c)}else{$("no").textContent="…";$("nc").textContent="…"}
+  count($("nu"),u);
+  $("fo").style.width=pct(o||0,max);$("fc").style.width=pct(c||0,max);$("fu").style.width=pct(u,max);
+  $("save").textContent=o?Math.max(0,Math.round((1-u/o)*100))+"%":"—";
+  const en=cur!=null&&SAMPLES[cur]&&SAMPLES[cur].en;
+  $("enl").textContent=en&&d.enLine?d.enLine.replace("{n}",SAMPLES[cur].en):"";
+  $("gchips").innerHTML=real&&real.pieces?real.pieces.map(x=>chip([x,"g"])).join(""):"";
   $("chips").innerHTML=pieces.flat().map(chip).join("");
 }
+async function fetchReal(){
+  const my=++seq,d=T[lang]||{};
+  $("tstat").textContent=d.counting||"";
+  try{
+    const r=await fetch("/api/tokens",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:t.value})});
+    const j=await r.json();
+    if(my!==seq)return;
+    if(r.ok&&j.ok){real=j;$("tstat").textContent=""}else{real=null;$("tstat").textContent=d.apiErr||""}
+  }catch(_){if(my===seq){real=null;$("tstat").textContent=d.apiErr||""}}
+  render();
+}
+function run(){render()}
 $("pre").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   $("pre").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  demoSrc=presets[b.dataset.k];t.value=script(demoSrc);run();
+  cur=+b.dataset.k+1;const sm=SAMPLES[cur];
+  if(sm){t.value=sm.text;real=sm;$("tstat").textContent="";render()}
 });
-t.addEventListener("input",run);
+t.addEventListener("input",()=>{
+  cur=null;real=null;render();
+  clearTimeout(timer);
+  if(t.value.trim())timer=setTimeout(fetchReal,450);else $("tstat").textContent="";
+});
 
 /* hero live panel */
 const lines=["Kitoblarimizdan foydalanamiz.","Hujjatlaringizni tahlil qiladi.","Agentlarimiz vazifalarni bajaradi.","Sun’iy intellektni o‘rgatyapmiz."];
@@ -70,7 +91,7 @@ let li=0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function loop(){
   for(;;){
-    const s=script(lines[li]);$("lvl").textContent=(li+1)+" / "+lines.length;
+    const s=script(lines[li]);const LR=(TD.lines||[])[li];$("lvl").textContent=(li+1)+" / "+lines.length;
     $("lt").innerHTML="";$("lg").textContent="0";$("lu").textContent="0";
     if(reduce){$("ty").textContent=s}else{
       for(let i=1;i<=s.length;i++){$("ty").textContent=s.slice(0,i);await sleep(42)}
@@ -78,7 +99,7 @@ async function loop(){
     await sleep(300);
     const{g,u,pieces}=tokenize(s);
     for(const p of pieces.flat()){$("lt").insertAdjacentHTML("beforeend",chip(p));if(!reduce)await sleep(110)}
-    count($("lg"),g);count($("lu"),u);
+    count($("lg"),LR?LR.o200k:g);count($("lu"),u);
     await sleep(3200);
     li=(li+1)%lines.length;
   }
@@ -100,6 +121,7 @@ document.querySelectorAll(".lit").forEach(el=>el.addEventListener("pointermove",
 /* til: har til o'z sahifasida (/, /ru, /en); matn serverda tayyor */
 lang=document.documentElement.dataset.lang||"uzn";
 if(!T[lang])lang="uzn";
+if(SAMPLES[0])t.value=SAMPLES[0].text;
 run();
 loop();
 
@@ -115,7 +137,7 @@ $("f").addEventListener("submit",async e=>{
     const r=await fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},
       body:JSON.stringify({email:em.value.trim(),role:$("role").value,lang,website:$("website").value,t:Date.now()-t0form})});
     const j=await r.json().catch(()=>({}));
-    if(r.ok&&j.ok){ok.textContent=d.done;$("f").reset();}
+    if(r.ok&&j.ok){ok.textContent=d.done+" "+d.doneFollow+" ";[["Telegram","https://t.me/ufqsi"],["Instagram","https://instagram.com/ufqsi"]].forEach(([n,h],i)=>{const a=document.createElement("a");a.href=h;a.rel="noopener";a.textContent=n+" @ufqsi";ok.append(a);if(!i)ok.append(" ")});$("f").reset();}
     else ok.textContent=msgs[j.error]||d.eDef;
   }catch(_){ok.textContent=d.eDef}
   sb.disabled=false;

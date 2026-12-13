@@ -1,0 +1,8 @@
+{
+  "name": "ufq-si",
+  "private": true,
+  "description": "ufq.si landing sahifasi va serverless funksiyalar",
+  "dependencies": {
+    "js-tiktoken": "1.0.21"
+  }
+}

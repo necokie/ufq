@@ -1,9 +1,10 @@
 # ufq.si
 
-O‘zbek tili uchun tejamkor sun’iy intellekt loyihasining landing sahifasi. Statik sayt, Vercel’da joylashgan.
+O‘zbek tili uchun tejamkor sun’iy intellekt loyihasining landing sahifasi. Statik sayt + Vercel serverless funksiyalar.
 
-- `index.html`, `404.html` — sahifalar
-- `assets/site.css`, `assets/app.js` — uslub va skriptlar
-- `assets/logo/` — rasmiy logo paketi (o‘zgartirilmagan)
-- `vercel.json` — xavfsizlik headerlari (HSTS, CSP va boshqalar), kesh
-- `robots.txt`, `sitemap.xml`, `site.webmanifest`, `og-image.png` — SEO va ulashish
+- `index.html` (o‘zbekcha, yangi alifbo), `ru/index.html`, `en/index.html` — tayyor sahifalar
+- `assets/` — CSS, JS, tarjimalar (`i18n.js`), logo paketi
+- `api/waitlist.js` — kutish ro‘yxati → Telegram bot (env: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`)
+- `api/tokens.js` — GPT-4o va GPT-4 tokenizerlari bilan haqiqiy token soni (`js-tiktoken`, `package.json`)
+- `vercel.json` — xavfsizlik headerlari va kesh
+- `robots.txt`, `sitemap.xml`, `llms.txt` — qidiruv va AI qidiruv tizimlari uchun
