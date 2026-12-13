@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ufq.si landing page</title>
+<meta name="claude:search" content="Landing page for ufq.si, an Uzbek-language AI model and agent project focused on cheaper, faster tokenization of Uzbek text. Dark espresso page with a slowly drifting amber light and layered frosted glass cards floating in 3D, including a live panel that splits Uzbek words into root and suffix tokens, an interactive tokenizer demo, roadmap and waitlist form. Similar to a modern AI startup homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e1014;--ink:#f3f5f8;--mute:#9aa3af;--amber:#f59e0b;--honey:#fbbf24;--glass:rgba(190,205,230,.06);--edge:rgba(190,205,230,.14)}
+:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Onest,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.025em;font-weight:700}
+h2{font-size:clamp(30px,4.4vw,50px);max-width:18ch}
+h3{font-size:20px;line-height:1.25;font-weight:600}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--honey);outline-offset:3px}
+
+.aura{position:fixed;inset:-20%;z-index:-1;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;border-radius:50%;will-change:transform}
+.aura .a{width:70vmax;height:70vmax;left:35%;top:30%;background:radial-gradient(circle,rgba(245,158,11,.09),rgba(245,158,11,0) 60%);animation:d1 26s ease-in-out infinite alternate}
+.aura .b{width:60vmax;height:60vmax;left:-10%;top:-5%;background:radial-gradient(circle,rgba(71,95,140,.28),rgba(71,95,140,0) 60%);animation:d2 32s ease-in-out infinite alternate}
+.aura .c{width:50vmax;height:50vmax;left:60%;top:-15%;background:radial-gradient(circle,rgba(120,140,175,.16),rgba(120,140,175,0) 60%);animation:d3 38s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(-18vw,-12vh) scale(1.15)}}
+@keyframes d2{to{transform:translate(20vw,14vh) scale(.9)}}
+@keyframes d3{to{transform:translate(-14vw,20vh)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(190,205,230,.05) 1px,transparent 1px);background-size:4px 4px}
+
+.glass{background:linear-gradient(160deg,rgba(190,205,230,.09),rgba(190,205,230,.02));border:1px solid var(--edge);border-radius:24px;backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(220,230,245,.12),0 30px 60px -30px rgba(5,10,25,.8)}
+.lit{position:relative;overflow:hidden}
+.lit::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(150,175,215,.12),transparent 60%);opacity:0;transition:opacity .3s}
+.lit:hover::before{opacity:1}
+
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px;max-width:60ch;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Onest,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#18181b;box-shadow:0 8px 30px -8px rgba(245,158,11,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.btn.sec{border-color:var(--edge);background:var(--glass);color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.sec:hover{border-color:rgba(250,248,245,.35)}
+
+nav{position:sticky;top:12px;z-index:10;margin:12px max(3vw,12px) 0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 18px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;text-decoration:none;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px}
+.links{display:flex;gap:4px;font-size:15px}
+.links a{text-decoration:none;color:#c9d0da;padding:10px 14px;border-radius:999px;transition:background .2s,color .2s}
+.links a:hover{background:rgba(250,248,245,.07);color:var(--ink)}
+@media(max-width:780px){.links{display:none}}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+
+.hero{position:relative;min-height:min(92svh,860px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(40px,7vh,90px) max(5vw,16px) clamp(56px,10vh,110px)}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,6vw,74px);font-weight:800;max-width:13ch;letter-spacing:-.035em}
+.hero .sub{margin-top:22px;font-size:clamp(17px,1.5vw,19px);color:#c9d0da;max-width:44ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stack{position:relative;perspective:1200px;transform:rotateY(var(--ry,-8deg)) rotateX(var(--rx,3deg));transform-style:preserve-3d;transition:transform .5s ease-out;padding:56px 0 0 40px}
+.back{position:absolute;left:0;right:40px;padding:18px 20px;font-size:14px;color:#c9d0da;animation:fl 8s ease-in-out infinite}
+.back header{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:13px;margin-bottom:8px}
+.back.b2{top:0;transform:translate3d(-20px,0,-120px);opacity:.55;animation-delay:-3s}
+.back.b1{top:28px;transform:translate3d(-10px,0,-60px);opacity:.75;animation-delay:-5s}
+.prog{height:6px;border-radius:9px;background:rgba(190,205,230,.1);margin-top:12px;overflow:hidden}
+.prog i{display:block;height:100%;width:40%;border-radius:9px;background:linear-gradient(90deg,#64748b,#a5b4cc);animation:grow 3s ease-in-out infinite alternate}
+@keyframes grow{to{width:85%}}
+@keyframes fl{50%{translate:0 -8px}}
+@media(max-width:900px){.stack{padding:44px 0 0 16px}.back{right:16px}}
+.live{position:relative;padding:22px;animation:fl 8s ease-in-out infinite;background:linear-gradient(160deg,rgba(32,38,50,.75),rgba(16,19,26,.62))}
+.live header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--mute)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:8px;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.3}}
+.typed{min-height:3.3em;margin:18px 0;font-size:clamp(18px,1.8vw,22px);line-height:1.5;font-weight:500}
+.typed .cur{display:inline-block;width:2px;height:1.1em;background:var(--honey);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+.toks{display:flex;flex-wrap:wrap;gap:6px;min-height:84px;align-content:flex-start}
+.tk{font-size:14px;padding:4px 9px;border-radius:8px;border:1px solid var(--edge);background:rgba(250,248,245,.05);animation:pop .35s cubic-bezier(.2,.9,.3,1.3) both}
+.tk.r{background:rgba(190,205,230,.1);border-color:rgba(190,205,230,.22)}
+.tk.s{background:rgba(245,158,11,.22);border-color:rgba(245,158,11,.45);color:#fde8c0}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.9)}}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}
+.cmp div{padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.18);border:1px solid rgba(250,248,245,.07)}
+.cmp small{display:block;font-size:13px;color:var(--mute)}
+.cmp b{font-size:28px;font-weight:700;letter-spacing:-.02em}
+.cmp .u b{color:var(--honey)}
+
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,2.5vw,28px);margin-top:44px}
+@media(max-width:860px){.demo{grid-template-columns:minmax(0,1fr)}}
+.demo>.glass{padding:clamp(20px,3vw,32px)}
+label.l{display:block;font-size:14px;color:var(--mute);margin-bottom:10px}
+textarea{width:100%;min-height:170px;resize:vertical;font:16px/1.6 Onest,sans-serif;color:var(--ink);background:rgba(0,0,0,.22);border:1px solid var(--edge);border-radius:16px;padding:16px;transition:border-color .2s}
+textarea:focus{border-color:rgba(245,158,11,.6);outline:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.presets button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:rgba(250,248,245,.04);color:var(--ink);font:500 14px Onest,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.presets button:hover,.presets button[aria-pressed=true]{border-color:rgba(245,158,11,.6);background:rgba(245,158,11,.12)}
+.big{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.big strong{font-size:clamp(52px,7vw,84px);line-height:1;font-weight:800;letter-spacing:-.04em;color:#fbbf24}
+.big span{color:var(--mute)}
+.meter{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;gap:12px;align-items:center;font-size:15px}
+.track{height:12px;border-radius:99px;background:rgba(250,248,245,.08);overflow:hidden}
+.fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fill.g{background:#5b6475}.fill.u{background:linear-gradient(90deg,#d97706,#fbbf24)}
+.row b{font-size:20px;text-align:end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}
+.small{font-size:13px;color:var(--mute);margin-top:14px}
+
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-top:44px}
+@media(max-width:860px){.pillars{grid-template-columns:minmax(0,1fr)}}
+.pillar{padding:clamp(22px,3vw,34px);transition:transform .3s,border-color .3s}
+.pillar:hover{transform:translateY(-4px);border-color:rgba(190,205,230,.3)}
+.pillar svg{width:56px;height:56px;margin-bottom:22px}
+.pillar p{color:var(--mute);margin-top:10px}
+
+.road{position:relative;margin-top:48px;padding:clamp(22px,3vw,34px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+.steps::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--amber) 14%,rgba(250,248,245,.12) 14%)}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.steps::before{display:none}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{position:relative;padding-top:34px}
+.step::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:#1c212b;border:2px solid rgba(190,205,230,.3)}
+.step.on::before{background:var(--amber);border-color:var(--honey);box-shadow:0 0 0 6px rgba(245,158,11,.18);animation:ring 2.4s ease-out infinite}
+@keyframes ring{70%{box-shadow:0 0 0 12px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
+.step small{color:var(--honey);font-weight:600;font-size:14px}
+.step h3{margin:6px 0 8px}
+.step p{color:var(--mute);font-size:15px}
+
+.joinbox{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,56px)}
+@media(max-width:860px){.joinbox{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:12px}
+form label{font-size:14px;color:#c9d0da}
+input,select{width:100%;min-height:50px;font:16px Onest,sans-serif;color:var(--ink);background:rgba(0,0,0,.25);border:1px solid var(--edge);border-radius:14px;padding:0 16px;transition:border-color .2s}
+input:focus,select:focus{border-color:rgba(245,158,11,.6);outline:none}
+select option{background:#151922}
+#ok{color:var(--honey);font-size:15px;min-height:1.5em}
+footer{color:var(--mute);font-size:14px;padding:28px max(5vw,16px) 40px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-top:1px solid var(--edge);padding-top:24px}
+
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.stack{transform:none}}
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<nav class="glass">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 290 230" aria-hidden="true"><g transform="rotate(-14 145 115)"><path d="M83 112L183 112Q189 112 189 106A56 56 0 0 0 77 106Q77 112 83 112Z" fill="#F59E0B"/><rect x="39" y="124" width="138" height="16" rx="8" fill="#fff"/><rect x="189" y="124" width="62" height="16" rx="8" fill="#fff"/></g></svg>
+    ufq.si
+  </a>
+  <div class="links"><a href="#demo">Tokenizer</a><a href="#nega">Nega ufq</a><a href="#yol">Yo‘l xaritasi</a></div>
+  <a class="btn pri" href="#join">Erta kirish</a>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1>O‘zbek tili uchun tejamkor sun’iy intellekt</h1>
+    <p class="sub">ufq.si o‘zbekcha matnni kamroq token bilan tushunadigan model va vazifalarni o‘zi bajaradigan AI agent quradi. Arzonroq, tezroq, yangi lotin alifbosida.</p>
+    <div class="cta">
+      <a class="btn pri" href="#demo">Tokenizerni sinab ko‘ring</a>
+      <a class="btn sec" href="#nega">Qanday ishlaydi</a>
+    </div>
+  </div>
+
+  <div class="stack" id="live">
+  <div class="glass back b2" aria-hidden="true"><header><span>Agent vazifasi</span><span>bajarilmoqda</span></header><p>Hisobotni o‘qib, uchta asosiy xulosani jadvalga yozish</p><div class="prog"><i></i></div></div>
+  <div class="glass back b1" aria-hidden="true"><header><span>Hujjat tahlili</span><span>12 sahifa</span></header><p>Shartnoma, 2026-yil, o‘zbek tilida</p><div class="prog"><i style="animation-delay:-1.5s"></i></div></div>
+  <div class="glass live" aria-label="Jonli tokenizatsiya namoyishi">
+    <header><span><span class="dot"></span>ufq tokenizer ishlayapti</span><span id="lvl">1 / 4</span></header>
+    <p class="typed"><span id="ty"></span><span class="cur"></span></p>
+    <div class="toks" id="lt"></div>
+    <div class="cmp">
+      <div><small>Umumiy tokenizer</small><b id="lg">0</b></div>
+      <div class="u"><small>ufq</small><b id="lu">0</b></div>
+    </div>
+  </div>
+  </div>
+
+</header>
+
+<section class="band" id="demo">
+  <div class="wrap">
+    <h2>Bir so‘z, bir necha bo‘lak emas</h2>
+    <p class="lead">Umumiy tokenizerlar o‘zbekcha so‘zlarni mayda, ma’nosiz bo‘laklarga ajratadi. ufq so‘zni o‘zak va qo‘shimchalarga bo‘ladi: “kitoblarimizdan” = kitob + lar + imiz + dan.</p>
+    <div class="demo">
+      <div class="glass lit">
+        <label class="l" for="txt">O‘zbekcha matn yozing</label>
+        <textarea id="txt">Biz o‘zbek tilidagi kitoblarimizdan foydalanib, sun’iy intellektni o‘rgatyapmiz. Agentlarimiz hujjatlaringizni tez va arzon tahlil qiladi.</textarea>
+        <div class="presets" id="pre"></div>
+      </div>
+      <div class="glass lit">
+        <div class="big"><strong id="save">0%</strong><span>kamroq token</span></div>
+        <div class="meter">
+          <div class="row"><span>Umumiy tokenizer</span><div class="track"><div class="fill g" id="fg"></div></div><b id="ng">0</b></div>
+          <div class="row"><span>ufq tokenizer</span><div class="track"><div class="fill u" id="fu"></div></div><b id="nu">0</b></div>
+        </div>
+        <div class="chips" id="chips" aria-label="ufq bo‘laklari"></div>
+        <p class="small">Namoyish: raqamlar oddiy qoidalar bilan hisoblangan taxmin, haqiqiy model o‘lchovi emas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="nega">
+  <div class="wrap">
+    <h2>Har bir ortiqcha token pul, vaqt va kontekst</h2>
+    <p class="lead">O‘zbek tili bugungi modellarda ingliz tilidan ko‘ra ko‘proq to‘laydi. ufq buni uch yo‘nalishda tuzatadi.</p>
+    <div class="pillars">
+      <div class="glass lit pillar">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="20" width="18" height="24" rx="6" fill="#c9d0da" opacity=".5"/><rect x="26" y="20" width="12" height="24" rx="6" fill="#f59e0b"/><rect x="42" y="20" width="18" height="24" rx="6" fill="#c9d0da" opacity=".5"/></svg>
+        <h3>O‘zbekchaga moslangan tokenizatsiya</h3>
+        <p>Agglyutinativ tuzilishni hisobga oladigan lug‘at: o‘zak va qo‘shimchalar alohida, o‘ va g‘ bitta belgi sifatida.</p>
+      </div>
+      <div class="glass lit pillar">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44A22 22 0 0 1 54 44" fill="none" stroke="#c9d0da" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path d="M10 44A22 22 0 0 1 40 23" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><path d="M32 44L44 30" stroke="#c9d0da" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="44" r="4" fill="#c9d0da"/></svg>
+        <h3>Hamyonbop va tez model</h3>
+        <p>Kamroq token arzonroq so‘rov va tezroq javob degani. Maqsad: dasturchilar va bizneslar uchun ochiq, arzon API.</p>
+      </div>
+      <div class="glass lit pillar">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="32" r="9" fill="#f59e0b"/><circle cx="48" cy="16" r="7" fill="#c9d0da" opacity=".75"/><circle cx="48" cy="48" r="7" fill="#c9d0da" opacity=".75"/><path d="M24 28L41 19M24 36L41 45" stroke="#c9d0da" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/></svg>
+        <h3>Ishni bajaradigan AI agent</h3>
+        <p>Faqat chat emas: hujjat, jadval va xizmatlar bilan ishlab, jarayonlarni o‘zi avtomatlashtiradigan yordamchi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="yol">
+  <div class="wrap">
+    <h2>Yo‘l xaritasi</h2>
+    <div class="glass road">
+      <div class="steps" id="steps"></div>
+      <p class="small" style="margin-top:28px">Bosqichlar taxminiy, loyiha jamoasi tasdiqlashi kerak.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="join">
+  <div class="wrap">
+    <div class="glass lit joinbox">
+      <div>
+        <h2>Birinchilardan bo‘lib sinab ko‘ring</h2>
+        <p class="lead">Tokenizer va API ochilganda xabar beramiz. Dasturchi, biznes yoki tadqiqotchi bo‘lsangiz, ayniqsa kutamiz.</p>
+      </div>
+      <form id="f">
+        <label for="em">Email</label>
+        <input id="em" type="email" required placeholder="siz@misol.uz" autocomplete="email">
+        <label for="role">Siz kimsiz?</label>
+        <select id="role"><option>Dasturchi</option><option>Biznes</option><option>Tadqiqotchi</option><option>Boshqa</option></select>
+        <button class="btn pri" type="submit" style="margin-top:6px">Ro‘yxatga yozilish</button>
+        <p id="ok" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 ufq.si</span><span>O‘zbek tili uchun sun’iy intellekt</span></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const AP=/[ʻʼ’‘`']/g;
+const sfx=["ingiz","imiz","ning","dagi","moqda","moq","yap","lar","dan","miz","siz","gan","lik","chi","adi","ti","di","da","ga","ka","qa","ni","ib","li","im","ing","si","i"];
+const root=w=>w.replace(AP,"").length;
+function split(w){
+  let rest=w.toLowerCase();const parts=[];
+  for(let n=0;n<6;n++){
+    const s=sfx.find(x=>rest.endsWith(x)&&root(rest.slice(0,-x.length))>=3);
+    if(!s)break;parts.unshift(s.length);rest=rest.slice(0,-s.length);
+  }
+  const out=[[w.slice(0,rest.length),"r"]];let i=rest.length;
+  parts.forEach(l=>{out.push([w.slice(i,i+l),"s"]);i+=l});
+  return out;
+}
+function tokenize(txt){
+  const toks=txt.match(/[\p{L}ʻʼ’‘`']+|[0-9]+|[^\s\p{L}0-9]/gu)||[];
+  let g=0,u=0;const pieces=[];
+  toks.forEach(k=>{
+    if(/\p{L}/u.test(k)){
+      g+=Math.ceil(k.length/3)+(k.match(AP)||[]).length*2;
+      const p=split(k);u+=p.length;pieces.push(p);
+    }else{g++;u++;pieces.push([[k,"p"]])}
+  });
+  return{g,u,pieces};
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const chip=([s,c])=>'<span class="tk '+c+'">'+esc(s)+'</span>';
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function count(el,to){
+  const from=+el.textContent||0;if(reduce||from===to){el.textContent=to;return}
+  const t0=performance.now();
+  const step=t=>{const k=Math.min(1,(t-t0)/500);el.textContent=Math.round(from+(to-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+
+const t=$("txt");
+const presets=[
+  ["Kundalik","Ertaga ertalab do‘stlarim bilan bozorga boramiz, keyin uyda birgalikda ovqatlanamiz."],
+  ["Biznes","Kompaniyamizning choraklik hisobotlarini tahlil qilib, xarajatlarni kamaytirish bo‘yicha takliflar tayyorlang."],
+  ["Davlat xizmati","Fuqarolarning murojaatlarini o‘z vaqtida ko‘rib chiqish uchun hujjatlaringizni yuklang."]
+];
+function run(){
+  const{g,u,pieces}=tokenize(t.value);const max=Math.max(g,u,1);
+  count($("ng"),g);count($("nu"),u);
+  $("fg").style.width=(g/max*100)+"%";$("fu").style.width=(u/max*100)+"%";
+  $("save").textContent=g?Math.max(0,Math.round((1-u/g)*100))+"%":"0%";
+  $("chips").innerHTML=pieces.flat().map(chip).join("");
+}
+$("pre").innerHTML=presets.map((p,i)=>'<button type="button" aria-pressed="false" data-i="'+i+'">'+p[0]+'</button>').join("");
+$("pre").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  $("pre").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  t.value=presets[b.dataset.i][1];run();
+});
+t.addEventListener("input",run);
+run();
+
+const lines=["Kitoblarimizdan foydalanamiz.","Hujjatlaringizni tahlil qiladi.","Agentlarimiz vazifalarni bajaradi.","Sun’iy intellektni o‘rgatyapmiz."];
+let li=0;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function loop(){
+  for(;;){
+    const s=lines[li];$("lvl").textContent=(li+1)+" / "+lines.length;
+    $("lt").innerHTML="";$("lg").textContent="0";$("lu").textContent="0";
+    if(reduce){$("ty").textContent=s}else{
+      for(let i=1;i<=s.length;i++){$("ty").textContent=s.slice(0,i);await sleep(42)}
+    }
+    await sleep(300);
+    const{g,u,pieces}=tokenize(s);
+    for(const p of pieces.flat()){$("lt").insertAdjacentHTML("beforeend",chip(p));if(!reduce)await sleep(110)}
+    count($("lg"),g);count($("lu"),u);
+    await sleep(3200);
+    li=(li+1)%lines.length;
+  }
+}
+loop();
+
+const live=$("live");
+if(!reduce&&matchMedia("(pointer:fine)").matches){
+  document.querySelector(".hero").addEventListener("pointermove",e=>{
+    const r=live.getBoundingClientRect();
+    const x=(e.clientX-(r.left+r.width/2))/window.innerWidth,y=(e.clientY-(r.top+r.height/2))/window.innerHeight;
+    live.style.setProperty("--ry",(x*10-4)+"deg");live.style.setProperty("--rx",(-y*8+2)+"deg");
+  });
+}
+
+document.querySelectorAll(".lit").forEach(el=>el.addEventListener("pointermove",e=>{
+  const r=el.getBoundingClientRect();
+  el.style.setProperty("--x",(e.clientX-r.left)+"px");el.style.setProperty("--y",(e.clientY-r.top)+"px");
+}));
+
+const steps=[
+  ["1-bosqich","Korpus va tokenizer","O‘zbekcha matnlar korpusi, yangi lotin alifbosiga moslangan lug‘at.",1],
+  ["2-bosqich","Ochiq tokenizer","Tokenizer va o‘lchov natijalarini e’lon qilish.",0],
+  ["3-bosqich","ufq modeli va API","Arzon, tez model va dasturchilar uchun API.",0],
+  ["4-bosqich","AI agent","Vositalar bilan ishlaydigan, vazifalarni bajaradigan agent.",0]
+];
+$("steps").innerHTML=steps.map(s=>'<div class="step'+(s[3]?' on':'')+'"><small>'+s[0]+'</small><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>').join("");
+
+$("f").addEventListener("submit",e=>{
+  e.preventDefault();
+  $("ok").textContent="Rahmat! Bu namuna sahifa: ma’lumot hozircha hech qayerga yuborilmaydi.";
+});
+}
+</script>
+</body>
+</html>
