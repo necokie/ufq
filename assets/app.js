@@ -99,8 +99,20 @@ const steps=[
 ];
 $("steps").innerHTML=steps.map(s=>'<div class="step'+(s[3]?' on':'')+'"><small>'+s[0]+'</small><h3>'+s[1]+'</h3><p>'+s[2]+'</p></div>').join("");
 
-$("f").addEventListener("submit",e=>{
+const t0form=Date.now();
+const msgs={email:"Email manzil noto‘g‘ri ko‘rinadi. Tekshirib, qayta yuboring.",rate:"Juda ko‘p urinish. Bir necha daqiqadan keyin qayta urinib ko‘ring.",def:"Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring."};
+$("f").addEventListener("submit",async e=>{
   e.preventDefault();
-  $("ok").textContent="Rahmat! Bu namuna sahifa: ma’lumot hozircha hech qayerga yuborilmaydi.";
+  const ok=$("ok"),sb=$("sb"),em=$("em");
+  if(!em.checkValidity()){ok.textContent=msgs.email;em.focus();return}
+  sb.disabled=true;ok.textContent="Yuborilmoqda…";
+  try{
+    const r=await fetch("/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:em.value.trim(),role:$("role").value,website:$("website").value,t:Date.now()-t0form})});
+    const d=await r.json().catch(()=>({}));
+    if(r.ok&&d.ok){ok.textContent="Rahmat! Siz ro‘yxatdasiz. Tokenizer ochilganda xabar beramiz.";$("f").reset();}
+    else ok.textContent=msgs[d.error]||msgs.def;
+  }catch(_){ok.textContent=msgs.def}
+  sb.disabled=false;
 });
 }

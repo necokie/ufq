@@ -136,3 +136,5 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;
 .nfbox{max-width:560px;padding:clamp(28px,5vw,56px);text-align:center;display:grid;justify-items:center;gap:18px}
 .nfbox h1{font-size:clamp(32px,5vw,48px)}
 .nfbox .lead{margin:0}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+button:disabled{opacity:.6;cursor:wait}
