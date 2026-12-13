@@ -1,10 +1,8 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
+<!DOCTYPE html><html lang="uz-Latn"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ufq.si — o‘zbek tili uchun sun’iy intellekt</title>
-<meta name="description" content="ufq.si o‘zbekcha matnni kamroq token bilan tushunadigan, arzon va tez sun’iy intellekt modeli hamda AI agent quradi. Yangi lotin alifbosiga ustuvorlik.">
+<title>ufq.si — özbek tili uçun sunʼiy intellekt</title>
+<meta name="description" content="ufq.si özbekça matnni kamroq token bilan tuşunadigan, arzon va tez sunʼiy intellekt modeli hamda AI agent quradi. Yangi lotin alifbosiga ustuvorlik.">
 <link rel="canonical" href="https://ufq.si/">
 <meta name="theme-color" content="#0e1014">
 <meta name="color-scheme" content="dark">
@@ -16,8 +14,8 @@
 <meta property="og:site_name" content="ufq.si">
 <meta property="og:locale" content="uz_UZ">
 <meta property="og:url" content="https://ufq.si/">
-<meta property="og:title" content="ufq.si — o‘zbek tili uchun sun’iy intellekt">
-<meta property="og:description" content="Kamroq token, arzonroq va tezroq javob: o‘zbek tiliga moslangan model va AI agent.">
+<meta property="og:title" content="ufq.si — özbek tili uçun sunʼiy intellekt">
+<meta property="og:description" content="Kamroq token, arzonroq va tezroq javob: özbek tiliga moslangan model va AI agent.">
 <meta property="og:image" content="https://ufq.si/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,8 +23,8 @@
 <meta name="twitter:image" content="https://ufq.si/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"ufq.si","url":"https://ufq.si/","logo":"https://ufq.si/assets/logo/ufq-icon-rounded-512.png"}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
@@ -34,33 +32,41 @@
 <div class="grain" aria-hidden="true"></div>
 
 <nav class="glass">
-  <a class="brand" href="/" aria-label="ufq.si bosh sahifa">
+  <a class="brand" href="/" aria-label="ufq.si boş sahifa" data-ia="home">
     <img src="/assets/logo/ufq-logo-amber-transparent-white.svg" alt="" width="44" height="30">
     ufq.si
   </a>
-  <div class="links"><a href="#demo">Tokenizer</a><a href="#nega">Nega ufq</a><a href="#yol">Yo‘l xaritasi</a></div>
-  <a class="btn pri" href="#join">Erta kirish</a>
+  <div class="links"><a href="#demo" data-i="nav1">Tokenizer</a><a href="#nega" data-i="nav2">Nega ufq</a><a href="#yol" data-i="nav3">Yöl xaritasi</a></div>
+  <div class="navr">
+    <label class="vh" for="lang" data-i="langLabel">Til</label>
+    <select id="lang" class="lang">
+      <option value="uzn">Özbek (yangi alifbo)</option>
+      <option value="ru">Русский</option>
+      <option value="en">English</option>
+    </select>
+    <a class="btn pri" href="#join" data-i="navCta">Erta kiriş</a>
+  </div>
 </nav>
 
 <header class="hero" id="top">
   <div>
-    <h1>O‘zbek tili uchun tejamkor sun’iy intellekt</h1>
-    <p class="sub">ufq.si o‘zbekcha matnni kamroq token bilan tushunadigan model va vazifalarni o‘zi bajaradigan AI agent quradi. Arzonroq, tezroq, yangi lotin alifbosida.</p>
+    <h1 data-i="h1">Özbek tili uçun tejamkor sunʼiy intellekt</h1>
+    <p class="sub" data-i="sub">ufq.si özbekça matnni kamroq token bilan tuşunadigan model va vazifalarni özi bajaradigan AI agent quradi. Arzonroq, tezroq, yangi lotin alifbosida.</p>
     <div class="cta">
-      <a class="btn pri" href="#demo">Tokenizerni sinab ko‘ring</a>
-      <a class="btn sec" href="#nega">Qanday ishlaydi</a>
+      <a class="btn pri" href="#demo" data-i="cta1">Tokenizerni sinab köring</a>
+      <a class="btn sec" href="#nega" data-i="cta2">Qanday işlaydi</a>
     </div>
   </div>
 
   <div class="stack" id="live">
-  <div class="glass back b2" aria-hidden="true"><header><span>Agent vazifasi</span><span>bajarilmoqda</span></header><p>Hisobotni o‘qib, uchta asosiy xulosani jadvalga yozish</p><div class="prog"><i></i></div></div>
-  <div class="glass back b1" aria-hidden="true"><header><span>Hujjat tahlili</span><span>12 sahifa</span></header><p>Shartnoma, 2026-yil, o‘zbek tilida</p><div class="prog"><i class="lag"></i></div></div>
-  <div class="glass live" aria-label="Jonli tokenizatsiya namoyishi">
-    <header><span><span class="dot"></span>ufq tokenizer ishlayapti</span><span id="lvl">1 / 4</span></header>
+  <div class="glass back b2" aria-hidden="true"><header><span data-i="b2t">Agent vazifasi</span><span data-i="b2s">bajarilmoqda</span></header><p data-i="b2p">Hisobotni öqib, uçta asosiy xulosani jadvalga yoziş</p><div class="prog"><i></i></div></div>
+  <div class="glass back b1" aria-hidden="true"><header><span data-i="b1t">Hujjat tahlili</span><span data-i="b1s">12 sahifa</span></header><p data-i="b1p">Şartnoma, 2026-yil, özbek tilida</p><div class="prog"><i class="lag"></i></div></div>
+  <div class="glass live" aria-label="Jonli tokenizatsiya namoyişi" data-ia="liveAria">
+    <header><span><span class="dot"></span><span data-i="live">ufq tokenizer işlayapti</span></span><span id="lvl">1 / 4</span></header>
     <p class="typed"><span id="ty"></span><span class="cur"></span></p>
     <div class="toks" id="lt"></div>
     <div class="cmp">
-      <div><small>Umumiy tokenizer</small><b id="lg">0</b></div>
+      <div><small data-i="generic">Umumiy tokenizer</small><b id="lg">0</b></div>
       <div class="u"><small>ufq</small><b id="lu">0</b></div>
     </div>
   </div>
@@ -70,22 +76,22 @@
 
 <section class="band" id="demo">
   <div class="wrap">
-    <h2>Bir so‘z, bir necha bo‘lak emas</h2>
-    <p class="lead">Umumiy tokenizerlar o‘zbekcha so‘zlarni mayda, ma’nosiz bo‘laklarga ajratadi. ufq so‘zni o‘zak va qo‘shimchalarga bo‘ladi: “kitoblarimizdan” = kitob + lar + imiz + dan.</p>
+    <h2 data-i="demoH">Bir söz, bir neça bölak emas</h2>
+    <p class="lead" data-i="demoP">Umumiy tokenizerlar özbekça sözlarni mayda, maʼnosiz bölaklarga ajratadi. ufq sözni özak va qöşimçalarga böladi: “kitoblarimizdan” = kitob + lar + imiz + dan.</p>
     <div class="demo">
       <div class="glass lit">
-        <label class="l" for="txt">O‘zbekcha matn yozing</label>
-        <textarea id="txt">Biz o‘zbek tilidagi kitoblarimizdan foydalanib, sun’iy intellektni o‘rgatyapmiz. Agentlarimiz hujjatlaringizni tez va arzon tahlil qiladi.</textarea>
+        <label class="l" for="txt" data-i="txtL">Özbekça matn yozing</label>
+        <textarea id="txt">Biz özbek tilidagi kitoblarimizdan foydalanib, sunʼiy intellektni örgatyapmiz. Agentlarimiz hujjatlaringizni tez va arzon tahlil qiladi.</textarea>
         <div class="presets" id="pre"></div>
       </div>
       <div class="glass lit">
-        <div class="big"><strong id="save">0%</strong><span>kamroq token</span></div>
+        <div class="big"><strong id="save">0%</strong><span data-i="less">kamroq token</span></div>
         <div class="meter">
-          <div class="row"><span>Umumiy tokenizer</span><div class="track"><div class="fill g" id="fg"></div></div><b id="ng">0</b></div>
+          <div class="row"><span data-i="generic">Umumiy tokenizer</span><div class="track"><div class="fill g" id="fg"></div></div><b id="ng">0</b></div>
           <div class="row"><span>ufq tokenizer</span><div class="track"><div class="fill u" id="fu"></div></div><b id="nu">0</b></div>
         </div>
-        <div class="chips" id="chips" aria-label="ufq bo‘laklari"></div>
-        <p class="small">Namoyish: raqamlar oddiy qoidalar bilan hisoblangan taxmin, haqiqiy model o‘lchovi emas.</p>
+        <div class="chips" id="chips" aria-label="ufq bölaklari" data-ia="chipsAria"></div>
+        <p class="small" data-i="note">Namoyiş: raqamlar oddiy qoidalar bilan hisoblangan taxmin, haqiqiy model ölçovi emas.</p>
       </div>
     </div>
   </div>
@@ -93,23 +99,23 @@
 
 <section class="band" id="nega">
   <div class="wrap">
-    <h2>Har bir ortiqcha token pul, vaqt va kontekst</h2>
-    <p class="lead">O‘zbek tili bugungi modellarda ingliz tilidan ko‘ra ko‘proq to‘laydi. ufq buni uch yo‘nalishda tuzatadi.</p>
+    <h2 data-i="whyH">Har bir ortiqça token pul, vaqt va kontekst</h2>
+    <p class="lead" data-i="whyP">Özbek tili bugungi modellarda ingliz tilidan köra köproq tölaydi. ufq buni uç yönalişda tuzatadi.</p>
     <div class="pillars">
       <div class="glass lit pillar">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="20" width="18" height="24" rx="6" fill="#c9d0da" opacity=".5"/><rect x="26" y="20" width="12" height="24" rx="6" fill="#f59e0b"/><rect x="42" y="20" width="18" height="24" rx="6" fill="#c9d0da" opacity=".5"/></svg>
-        <h3>O‘zbekchaga moslangan tokenizatsiya</h3>
-        <p>Agglyutinativ tuzilishni hisobga oladigan lug‘at: o‘zak va qo‘shimchalar alohida, o‘ va g‘ bitta belgi sifatida.</p>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="20" width="18" height="24" rx="6" fill="#c9d0da" opacity=".5"></rect><rect x="26" y="20" width="12" height="24" rx="6" fill="#f59e0b"></rect><rect x="42" y="20" width="18" height="24" rx="6" fill="#c9d0da" opacity=".5"></rect></svg>
+        <h3 data-i="p1h">Özbekçaga moslangan tokenizatsiya</h3>
+        <p data-i="p1p">Agglyutinativ tuzilişni hisobga oladigan luğat: özak va qöşimçalar alohida, ö va ğ bitta harf sifatida.</p>
       </div>
       <div class="glass lit pillar">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44A22 22 0 0 1 54 44" fill="none" stroke="#c9d0da" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"/><path d="M10 44A22 22 0 0 1 40 23" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"/><path d="M32 44L44 30" stroke="#c9d0da" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="44" r="4" fill="#c9d0da"/></svg>
-        <h3>Hamyonbop va tez model</h3>
-        <p>Kamroq token arzonroq so‘rov va tezroq javob degani. Maqsad: dasturchilar va bizneslar uchun ochiq, arzon API.</p>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 44A22 22 0 0 1 54 44" fill="none" stroke="#c9d0da" stroke-opacity=".35" stroke-width="6" stroke-linecap="round"></path><path d="M10 44A22 22 0 0 1 40 23" fill="none" stroke="#f59e0b" stroke-width="6" stroke-linecap="round"></path><path d="M32 44L44 30" stroke="#c9d0da" stroke-width="4" stroke-linecap="round"></path><circle cx="32" cy="44" r="4" fill="#c9d0da"></circle></svg>
+        <h3 data-i="p2h">Hamyonbop va tez model</h3>
+        <p data-i="p2p">Kamroq token arzonroq sörov va tezroq javob degani. Maqsad: dasturçilar va bizneslar uçun oçiq, arzon API.</p>
       </div>
       <div class="glass lit pillar">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="32" r="9" fill="#f59e0b"/><circle cx="48" cy="16" r="7" fill="#c9d0da" opacity=".75"/><circle cx="48" cy="48" r="7" fill="#c9d0da" opacity=".75"/><path d="M24 28L41 19M24 36L41 45" stroke="#c9d0da" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"/></svg>
-        <h3>Ishni bajaradigan AI agent</h3>
-        <p>Faqat chat emas: hujjat, jadval va xizmatlar bilan ishlab, jarayonlarni o‘zi avtomatlashtiradigan yordamchi.</p>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="16" cy="32" r="9" fill="#f59e0b"></circle><circle cx="48" cy="16" r="7" fill="#c9d0da" opacity=".75"></circle><circle cx="48" cy="48" r="7" fill="#c9d0da" opacity=".75"></circle><path d="M24 28L41 19M24 36L41 45" stroke="#c9d0da" stroke-opacity=".75" stroke-width="4" stroke-linecap="round"></path></svg>
+        <h3 data-i="p3h">Işni bajaradigan AI agent</h3>
+        <p data-i="p3p">Faqat çat emas: hujjat, jadval va xizmatlar bilan işlab, jarayonlarni özi avtomatlaştiradigan yordamçi.</p>
       </div>
     </div>
   </div>
@@ -117,10 +123,10 @@
 
 <section class="band" id="yol">
   <div class="wrap">
-    <h2>Yo‘l xaritasi</h2>
+    <h2 data-i="roadH">Yöl xaritasi</h2>
     <div class="glass road">
       <div class="steps" id="steps"></div>
-      <p class="small note">Bosqichlar taxminiy, loyiha jamoasi tasdiqlashi kerak.</p>
+      <p class="small note" data-i="roadN">Bosqiçlar taxminiy, loyiha jamoasi tasdiqlaşi kerak.</p>
     </div>
   </div>
 </section>
@@ -129,24 +135,29 @@
   <div class="wrap">
     <div class="glass lit joinbox">
       <div>
-        <h2>Birinchilardan bo‘lib sinab ko‘ring</h2>
-        <p class="lead">Tokenizer va API ochilganda xabar beramiz. Dasturchi, biznes yoki tadqiqotchi bo‘lsangiz, ayniqsa kutamiz.</p>
+        <h2 data-i="joinH">Birinçilardan bölib sinab köring</h2>
+        <p class="lead" data-i="joinP">Tokenizer va API oçilganda xabar beramiz. Dasturçi, biznes yoki tadqiqotçi bölsangiz, ayniqsa kutamiz.</p>
       </div>
       <form id="f">
-        <label for="em">Email</label>
-        <input id="em" type="email" required placeholder="siz@misol.uz" autocomplete="email">
-        <label for="role">Siz kimsiz?</label>
-        <select id="role"><option>Dasturchi</option><option>Biznes</option><option>Tadqiqotchi</option><option>Boshqa</option></select>
+        <label for="em" data-i="email">Email</label>
+        <input id="em" type="email" required="" placeholder="siz@misol.uz" data-ip="emailPh" autocomplete="email">
+        <label for="role" data-i="who">Siz kimsiz?</label>
+        <select id="role"><option value="Dasturchi" data-i="r1">Dasturçi</option><option value="Biznes" data-i="r2">Biznes</option><option value="Tadqiqotchi" data-i="r3">Tadqiqotçi</option><option value="Boshqa" data-i="r4">Boşqa</option></select>
         <div class="hp" aria-hidden="true"><label for="website">Veb-sayt</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn pri sub-btn" type="submit" id="sb">Ro‘yxatga yozilish</button>
+        <button class="btn pri sub-btn" type="submit" id="sb" data-i="submit">Röyxatga yoziliş</button>
         <p id="ok" role="status"></p>
       </form>
     </div>
   </div>
 </section>
 
-<footer><div class="wrap"><span>© 2026 ufq.si</span><span>O‘zbek tili uchun sun’iy intellekt</span></div></footer>
+<footer><div class="wrap"><span>© 2026 ufq.si</span><span class="alpha" data-i="alpha">Yangi özbek alifbosi (ÖRQ-1184) 2027-yil 22-apreldan rasman kuçga kiradi.</span><span data-i="foot">Özbek tili uçun sunʼiy intellekt</span></div></footer>
 
-<script src="/assets/app.js" defer></script>
-</body>
-</html>
+<script src="/assets/i18n.js" defer=""></script>
+<script src="/assets/app.js" defer=""></script>
+
+
+
+
+
+</body></html>

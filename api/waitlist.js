@@ -47,6 +47,7 @@ module.exports = async function handler(req, res) {
 
   const email = String(body.email || "").trim().slice(0, 254);
   const role = ROLES.includes(body.role) ? body.role : "Boshqa";
+  const lang = ["uzn", "ru", "en"].includes(body.lang) ? body.lang : "uzn";
   if (!EMAIL.test(email)) return res.status(400).json({ ok: false, error: "email" });
 
   const token = process.env.TELEGRAM_BOT_TOKEN;
@@ -57,6 +58,7 @@ module.exports = async function handler(req, res) {
     "<b>Yangi ariza: ufq.si kutish ro'yxati</b>\n" +
     "Email: " + esc(email) + "\n" +
     "Kim: " + esc(role) + "\n" +
+    "Til: " + lang + "\n" +
     "Vaqt: " + new Date().toISOString().replace("T", " ").slice(0, 19) + " UTC";
 
   try {
