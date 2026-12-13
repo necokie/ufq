@@ -1,8 +1,6 @@
 {
 const $=id=>document.getElementById(id);
 const {T,toNew}=window.UFQ_I18N;
-const LANGS=["uzn","ru","en"];
-const HTML_LANG={uz:"uz",uzn:"uz-Latn",ru:"ru",en:"en"};
 let lang="uzn";
 
 /* tokenizer (demo) */
@@ -51,7 +49,7 @@ const presets=[
   "Kompaniyamizning choraklik hisobotlarini tahlil qilib, xarajatlarni kamaytirish bo‘yicha takliflar tayyorlang.",
   "Fuqarolarning murojaatlarini o‘z vaqtida ko‘rib chiqish uchun hujjatlaringizni yuklang."
 ];
-let demoSrc=DEMO,edited=false;
+let demoSrc=DEMO;
 function run(){
   const{g,u,pieces}=tokenize(t.value);const max=Math.max(g,u,1);
   count($("ng"),g);count($("nu"),u);
@@ -62,9 +60,9 @@ function run(){
 $("pre").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   $("pre").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
-  demoSrc=presets[b.dataset.k];edited=false;t.value=script(demoSrc);run();
+  demoSrc=presets[b.dataset.k];t.value=script(demoSrc);run();
 });
-t.addEventListener("input",()=>{edited=true;run()});
+t.addEventListener("input",run);
 
 /* hero live panel */
 const lines=["Kitoblarimizdan foydalanamiz.","Hujjatlaringizni tahlil qiladi.","Agentlarimiz vazifalarni bajaradi.","Sun’iy intellektni o‘rgatyapmiz."];
@@ -99,26 +97,10 @@ document.querySelectorAll(".lit").forEach(el=>el.addEventListener("pointermove",
   el.style.setProperty("--x",(e.clientX-r.left)+"px");el.style.setProperty("--y",(e.clientY-r.top)+"px");
 }));
 
-/* til */
-function setMeta(sel,val){const m=document.querySelector(sel);if(m)m.setAttribute("content",val)}
-function apply(l){
-  lang=LANGS.includes(l)?l:"uzn";const d=T[lang];
-  document.documentElement.lang=HTML_LANG[lang];
-  document.title=d.title;
-  setMeta('meta[name="description"]',d.desc);setMeta('meta[property="og:title"]',d.title);setMeta('meta[property="og:description"]',d.desc);
-  document.querySelectorAll("[data-i]").forEach(el=>{const v=d[el.dataset.i];if(typeof v==="string")el.textContent=v});
-  document.querySelectorAll("[data-ia]").forEach(el=>el.setAttribute("aria-label",d[el.dataset.ia]));
-  document.querySelectorAll("[data-ip]").forEach(el=>el.setAttribute("placeholder",d[el.dataset.ip]));
-  $("steps").innerHTML=d.steps.map((s,i)=>'<div class="step'+(i===0?' on':'')+'"><small>'+esc(s[0])+'</small><h3>'+esc(s[1])+'</h3><p>'+esc(s[2])+'</p></div>').join("");
-  $("pre").innerHTML=d.presetNames.map((p,i)=>'<button type="button" aria-pressed="false" data-k="'+i+'">'+esc(p)+'</button>').join("");
-  if(!edited)t.value=script(demoSrc);
-  run();
-  $("lang").value=lang;
-  try{localStorage.setItem("ufq-lang",lang)}catch(_){}
-}
-let saved=null;try{saved=localStorage.getItem("ufq-lang")}catch(_){}
-apply(saved||"uzn"); // standart: o'zbek yangi alifbosi
-$("lang").addEventListener("change",e=>apply(e.target.value));
+/* til: har til o'z sahifasida (/, /ru, /en); matn serverda tayyor */
+lang=document.documentElement.dataset.lang||"uzn";
+if(!T[lang])lang="uzn";
+run();
 loop();
 
 /* kutish ro'yxati */

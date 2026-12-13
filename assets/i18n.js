@@ -28,6 +28,11 @@ uz:{
  sending:"Yuborilmoqda…",done:"Rahmat! Siz ro‘yxatdasiz. Tokenizer ochilganda xabar beramiz.",
  eEmail:"Email manzil noto‘g‘ri ko‘rinadi. Tekshirib, qayta yuboring.",eRate:"Juda ko‘p urinish. Bir necha daqiqadan keyin qayta urinib ko‘ring.",eDef:"Yuborib bo‘lmadi. Internetni tekshirib, qayta urinib ko‘ring.",
  steps:[["1-bosqich","Korpus va tokenizer","O‘zbekcha matnlar korpusi, yangi lotin alifbosiga moslangan lug‘at."],["2-bosqich","Ochiq tokenizer","Tokenizer va o‘lchov natijalarini e’lon qilish."],["3-bosqich","ufq modeli va API","Arzon, tez model va dasturchilar uchun API."],["4-bosqich","AI agent","Vositalar bilan ishlaydigan, vazifalarni bajaradigan agent."]],
+ faqH:"Ko‘p beriladigan savollar",
+ faq:[["ufq.si nima?","ufq.si o‘zbek tili uchun sun’iy intellekt loyihasi: o‘zbekcha matnni kamroq token bilan tushunadigan model va vazifalarni o‘zi bajaradigan AI agent."],
+ ["Nega o‘zbekcha matn ko‘p token sarflaydi?","Umumiy tokenizerlar asosan ingliz tili uchun qurilgan. O‘zbek tili agglyutinativ, ya’ni so‘zga ko‘p qo‘shimcha qo‘shiladi, shuning uchun bitta so‘z ko‘plab mayda bo‘laklarga bo‘linadi. Bu narx va tezlikka ta’sir qiladi."],
+ ["Qaysi alifbo qo‘llab-quvvatlanadi?","Ustuvorlik OʻRQ-1184 qonuni bilan tasdiqlangan yangi lotin alifbosiga beriladi. U 2027-yil 22-apreldan rasman kuchga kiradi. Joriy lotin yozuvidagi matnlar ham tushuniladi."],
+ ["Qachon sinab ko‘rsa bo‘ladi?","Hozir korpus va tokenizer ustida ish olib borilmoqda. Kutish ro‘yxatiga yozilsangiz, birinchi ochiq versiya chiqishi bilan xabar beramiz."]],
  presetNames:["Kundalik","Biznes","Davlat xizmati"],
  alpha:"Yangi o‘zbek alifbosi (OʻRQ-1184) 2027-yil 22-apreldan rasman kuchga kiradi."
 },
@@ -58,6 +63,11 @@ ru:{
  sending:"Отправка…",done:"Спасибо! Вы в списке. Сообщим, когда токенизатор откроется.",
  eEmail:"Адрес email выглядит неверно. Проверьте и отправьте снова.",eRate:"Слишком много попыток. Попробуйте через несколько минут.",eDef:"Не удалось отправить. Проверьте интернет и попробуйте снова.",
  steps:[["Этап 1","Корпус и токенизатор","Корпус узбекских текстов и словарь под новый латинский алфавит."],["Этап 2","Открытый токенизатор","Публикация токенизатора и результатов измерений."],["Этап 3","Модель ufq и API","Недорогая быстрая модель и API для разработчиков."],["Этап 4","AI-агент","Агент, который работает с инструментами и выполняет задачи."]],
+ faqH:"Частые вопросы",
+ faq:[["Что такое ufq.si?","ufq.si — проект искусственного интеллекта для узбекского языка: модель, которая понимает узбекский текст с меньшим числом токенов, и AI-агент, который сам выполняет задачи."],
+ ["Почему узбекский текст расходует много токенов?","Обычные токенизаторы созданы в основном для английского. Узбекский — агглютинативный язык, к слову присоединяется много аффиксов, и одно слово распадается на множество мелких кусков. Это влияет на цену и скорость."],
+ ["Какой алфавит поддерживается?","Приоритет — новый латинский алфавит, утверждённый законом ЗРУ-1184; он официально вступает в силу 22 апреля 2027 года. Тексты в текущей латинице тоже понимаются."],
+ ["Когда можно попробовать?","Сейчас идёт работа над корпусом и токенизатором. Запишитесь в лист ожидания, и мы сообщим, как только выйдет первая открытая версия."]],
  presetNames:["Повседневное","Бизнес","Госуслуги"],
  alpha:"Новый узбекский алфавит (закон ЗРУ-1184) официально вступает в силу 22 апреля 2027 года."
 },
@@ -88,6 +98,11 @@ en:{
  sending:"Sending…",done:"Thanks! You’re on the list. We’ll let you know when the tokenizer opens.",
  eEmail:"That email address doesn’t look right. Check it and send again.",eRate:"Too many attempts. Try again in a few minutes.",eDef:"Couldn’t send. Check your connection and try again.",
  steps:[["Stage 1","Corpus and tokenizer","An Uzbek text corpus and a vocabulary built for the new Latin alphabet."],["Stage 2","Open tokenizer","Publish the tokenizer and its measurement results."],["Stage 3","ufq model and API","An affordable, fast model and an API for developers."],["Stage 4","AI agent","An agent that works with tools and completes tasks."]],
+ faqH:"Frequently asked questions",
+ faq:[["What is ufq.si?","ufq.si is an AI project for the Uzbek language: a model that understands Uzbek text with fewer tokens, and an AI agent that completes tasks on its own."],
+ ["Why does Uzbek text use so many tokens?","Generic tokenizers are built mainly for English. Uzbek is agglutinative: words take many suffixes, so a single word breaks into many small pieces. That affects both cost and speed."],
+ ["Which alphabet is supported?","Priority goes to the new Latin alphabet approved by Law No. 1184, which officially takes effect on 22 April 2027. Text in the current Latin script is understood too."],
+ ["When can I try it?","Work on the corpus and tokenizer is under way. Join the waitlist and we’ll tell you as soon as the first open version is out."]],
  presetNames:["Everyday","Business","Public services"],
  alpha:"The new Uzbek alphabet (Law No. 1184) officially takes effect on 22 April 2027."
 }};
