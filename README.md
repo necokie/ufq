@@ -6,6 +6,6 @@ O‘zbek tili uchun tejamkor sun’iy intellekt loyihasining landing sahifasi. S
 - `assets/` — CSS, JS, tarjimalar (`i18n.js`), Onest shrifti (o‘z serverda), logo paketi
 - `api/waitlist.js` — kutish ro‘yxati → Telegram bot (env: `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`)
 - `api/telegram.js` — bot webhook: /start bosilganda javob (env: `TELEGRAM_WEBHOOK_SECRET`)
-- `api/tokens.js` — GPT-4o va GPT-4 tokenizerlari bilan haqiqiy token soni (`js-tiktoken`, `package.json`)
+- `api/tokens.js` — haqiqiy token soni: GPT-4o va GPT-4 (`js-tiktoken`) hamda ufq tokenizer v0.1 (`@huggingface/tokenizers`, lug‘at `api/_ufq/tokenizer.json`, 4,9 MB)
 - `vercel.json` — xavfsizlik headerlari va kesh
 - `robots.txt`, `sitemap.xml`, `llms.txt` — qidiruv va AI qidiruv tizimlari uchun
