@@ -31,10 +31,8 @@ uz:{
  faqH:"Ko‘p beriladigan savollar",
  faq:[["ufq.si nima?","ufq.si o‘zbek tili uchun sun’iy intellekt loyihasi: o‘zbekcha matnni kamroq token bilan tushunadigan model va vazifalarni o‘zi bajaradigan AI agent."],
  ["Nega o‘zbekcha matn ko‘p token sarflaydi?","Umumiy tokenizerlar asosan ingliz tili uchun qurilgan. O‘zbek tili agglyutinativ, ya’ni so‘zga ko‘p qo‘shimcha qo‘shiladi, shuning uchun bitta so‘z ko‘plab mayda bo‘laklarga bo‘linadi. Bu narx va tezlikka ta’sir qiladi."],
- ["Qaysi alifbo qo‘llab-quvvatlanadi?","Ustuvorlik OʻRQ-1184 qonuni bilan tasdiqlangan yangi lotin alifbosiga beriladi. U 2027-yil 22-apreldan rasman kuchga kiradi. Joriy lotin yozuvidagi matnlar ham tushuniladi."],
  ["Qachon sinab ko‘rsa bo‘ladi?","Hozir korpus va tokenizer ustida ish olib borilmoqda. Kutish ro‘yxatiga yozilsangiz, birinchi ochiq versiya chiqishi bilan xabar beramiz."]],
- presetNames:["Kundalik","Biznes","Davlat xizmati"],
- alpha:"Yangi o‘zbek alifbosi (OʻRQ-1184) 2027-yil 22-apreldan rasman kuchga kiradi."
+ presetNames:["Kundalik","Biznes","Davlat xizmati"]
 },
 ru:{
  title:"ufq.si — искусственный интеллект для узбекского языка",
@@ -66,10 +64,8 @@ ru:{
  faqH:"Частые вопросы",
  faq:[["Что такое ufq.si?","ufq.si — проект искусственного интеллекта для узбекского языка: модель, которая понимает узбекский текст с меньшим числом токенов, и AI-агент, который сам выполняет задачи."],
  ["Почему узбекский текст расходует много токенов?","Обычные токенизаторы созданы в основном для английского. Узбекский — агглютинативный язык, к слову присоединяется много аффиксов, и одно слово распадается на множество мелких кусков. Это влияет на цену и скорость."],
- ["Какой алфавит поддерживается?","Приоритет — новый латинский алфавит, утверждённый законом ЗРУ-1184; он официально вступает в силу 22 апреля 2027 года. Тексты в текущей латинице тоже понимаются."],
  ["Когда можно попробовать?","Сейчас идёт работа над корпусом и токенизатором. Запишитесь в лист ожидания, и мы сообщим, как только выйдет первая открытая версия."]],
- presetNames:["Повседневное","Бизнес","Госуслуги"],
- alpha:"Новый узбекский алфавит (закон ЗРУ-1184) официально вступает в силу 22 апреля 2027 года."
+ presetNames:["Повседневное","Бизнес","Госуслуги"]
 },
 en:{
  title:"ufq.si — AI built for the Uzbek language",
@@ -101,12 +97,10 @@ en:{
  faqH:"Frequently asked questions",
  faq:[["What is ufq.si?","ufq.si is an AI project for the Uzbek language: a model that understands Uzbek text with fewer tokens, and an AI agent that completes tasks on its own."],
  ["Why does Uzbek text use so many tokens?","Generic tokenizers are built mainly for English. Uzbek is agglutinative: words take many suffixes, so a single word breaks into many small pieces. That affects both cost and speed."],
- ["Which alphabet is supported?","Priority goes to the new Latin alphabet approved by Law No. 1184, which officially takes effect on 22 April 2027. Text in the current Latin script is understood too."],
  ["When can I try it?","Work on the corpus and tokenizer is under way. Join the waitlist and we’ll tell you as soon as the first open version is out."]],
- presetNames:["Everyday","Business","Public services"],
- alpha:"The new Uzbek alphabet (Law No. 1184) officially takes effect on 22 April 2027."
+ presetNames:["Everyday","Business","Public services"]
 }};
-/* Joriy lotin -> yangi alifbo (OʻRQ-1184): oʻ→ö, gʻ→ğ, sh→ş, ch→ç; tutuq belgisi ʼ saqlanadi */
+/* Joriy lotin -> yangi alifbo: oʻ→ö, gʻ→ğ, sh→ş, ch→ç; tutuq belgisi ʼ */
 function toNew(s){
   return s
    .replace(/O[‘ʻ'’`]/g,"Ö").replace(/o[‘ʻ'’`]/g,"ö")

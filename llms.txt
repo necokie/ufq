@@ -1,6 +1,6 @@
 # ufq.si
 
-> ufq.si — o‘zbek tili uchun tejamkor sun’iy intellekt loyihasi. Maqsad: o‘zbekcha matnni kamroq token bilan tushunadigan, arzon va tez model hamda vazifalarni o‘zi bajaradigan AI agent. Ustuvorlik yangi lotin alifbosiga (OʻRQ-1184 qonuni, 2027-yil 22-apreldan kuchga kiradi: oʻ→ö, gʻ→ğ, sh→ş, ch→ç).
+> ufq.si — o‘zbek tili uchun tejamkor sun’iy intellekt loyihasi. Maqsad: o‘zbekcha matnni kamroq token bilan tushunadigan, arzon va tez model hamda vazifalarni o‘zi bajaradigan AI agent. Ustuvorlik yangi lotin alifbosiga.
 
 ufq.si is an AI project for the Uzbek language: an affordable, fast model that reads Uzbek with fewer tokens, plus an AI agent that completes tasks. Generic tokenizers split agglutinative Uzbek words (e.g. "kitoblarimizdan" = kitob + lar + imiz + dan) into many small pieces, which raises cost and latency; ufq builds a tokenizer around roots and suffixes. Status: corpus and tokenizer in development; a public waitlist is open. Figures shown in the site's tokenizer demo are rule-based estimates, not measurements of a released model.
 
